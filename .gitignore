@@ -1,0 +1,12 @@
+
+.cloudbase-next/
+.workbuddy/
+
+#data
+*.zip
+
+
+
+
+
+node_modules

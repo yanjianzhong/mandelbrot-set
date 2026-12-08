@@ -1,0 +1,17 @@
+{
+  "stage": "source_upload_pending_mcp_tool",
+  "api_base": "https://openapi.zhihu.com",
+  "project_id": "121035",
+  "project_name": "曼德勃罗集探索器",
+  "draft_url": "https://www.zhihu.com/project/edit?projectId=121035&step=1&source=draft",
+  "source_archive": "D:/dev/product/product/coze/mandelbrot-set/mandelbrot-set.zip",
+  "archive_md5": "d466c337a748f86ed6173294dbc9f76a",
+  "archive_sha256": "fa27e5bfcdfd82c6d81b889834d582df92fcca45ccfe43fdf7fc329ae06a6216",
+  "scene_name": "project_src",
+  "template_name": "ai-works-original-upload",
+  "content_type": "application/zip",
+  "calculate_md5": true,
+  "mcp_config": "C:/Users/yanjianzhong.DESKTOP-6NG9S2D/.workbuddy/mcp.json",
+  "mcp_server": "zhihu-mediacloud-uploader",
+  "next_action": "Reload WorkBuddy session to load upload_object, upload ZIP, create deploy task with biz_type=project and biz_id=121035, then associate source_payload and query task status."
+}

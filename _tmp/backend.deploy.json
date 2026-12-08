@@ -1,0 +1,36 @@
+{
+  "SchemaVersion": "1.1.0",
+  "Runtime": "node",
+  "NodeVersion": "22",
+  "InstallDependencies": true,
+  "Routes": [
+    "/*"
+  ],
+  "Env": [],
+  "CustomSteps": [
+    {
+      "Name": "安装构建依赖",
+      "Command": "npm ci"
+    },
+    {
+      "Name": "构建或验证项目",
+      "Command": "node _tmp/materialize-event-tracking-ticket.cjs && npm run build && mkdir -p .cloudbase-next/standalone/.cloudbase-next && cp -R .cloudbase-next/static .cloudbase-next/standalone/.cloudbase-next/static && cp -R public .cloudbase-next/standalone/public && test -e .cloudbase-next/standalone && test -e .cloudbase-next/standalone/.cloudbase-next/static && test -e .cloudbase-next/standalone/public"
+    },
+    {
+      "Name": "安装生产依赖",
+      "Command": "npm install --omit=dev --ignore-scripts"
+    },
+    {
+      "Name": "验证运行时交付",
+      "Command": "npm ls --omit=dev && test -f .cloudbase-next/standalone/server.js && test -x scf_bootstrap && test -f cloudbaserc.json && cat package.json && cat scf_bootstrap && cat cloudbaserc.json"
+    },
+    {
+      "Name": "验证 CloudBase CLI",
+      "Command": "tcb --version"
+    },
+    {
+      "Name": "部署云函数",
+      "Command": "tcb login --apiKeyId \"$API_SECRET_ID\" --apiKey \"$API_SECRET_KEY\" --token \"$API_TOKEN\" && tcb fn deploy ${functionName} --dir . --force -e \"$CLOUDBASE_ENV_ID\" --httpFn --yes"
+    }
+  ]
+}

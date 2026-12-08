@@ -1,0 +1,190 @@
+{
+  "SchemaVersion": "tcb.deploy/v1alpha1",
+  "Kind": "deploy-plan",
+  "Status": "review-required",
+  "ProjectType": "ssr-node",
+  "PackageManager": {
+    "Name": "npm",
+    "Lockfile": "package-lock.json"
+  },
+  "Components": [
+    {
+      "Unit": "backend",
+      "Directory": ".",
+      "Framework": "next",
+      "NodeVersion": "22",
+      "BuildCommand": "npm run build",
+      "OutputPath": ".cloudbase-next/standalone",
+      "Entry": "server.js",
+      "Routes": [
+        "/*"
+      ],
+      "Evidence": [
+        "next.config.ts",
+        "package.json"
+      ],
+      "DeliveryMode": "ssr-node",
+      "RuntimeResolution": {
+        "Resolver": "next-resolver",
+        "OutputPathSource": "framework-config",
+        "RuntimeEntrySource": "framework-fixed",
+        "Evidence": [
+          {
+            "Fact": "build-command",
+            "Source": "package.json#scripts.build",
+            "Value": "npm run build",
+            "Method": "manifest"
+          },
+          {
+            "Fact": "output-path",
+            "Source": "next.config.ts#distDir",
+            "Value": ".cloudbase-next/standalone",
+            "Method": "configured"
+          },
+          {
+            "Fact": "runtime-entry",
+            "Source": "Next.js standalone server contract",
+            "Value": ".cloudbase-next/standalone/server.js",
+            "Method": "framework-fixed"
+          }
+        ],
+        "FrameworkContract": {
+          "Id": "next-standalone-v1",
+          "Package": "next",
+          "Version": "16.0.10",
+          "Match": "version-range",
+          "LaunchKind": "node-entry"
+        }
+      },
+      "CloudFunctionRuntime": {
+        "Runtime": "Nodejs22.21",
+        "InstallDependency": false,
+        "Source": "reviewed-override"
+      },
+      "RuntimeManifestMode": "root",
+      "RuntimeEntry": ".cloudbase-next/standalone/server.js",
+      "RuntimePackagePath": "package.json",
+      "RuntimeLaunch": {
+        "Kind": "node-entry",
+        "Entry": ".cloudbase-next/standalone/server.js",
+        "Source": "Next.js standalone server contract"
+      },
+      "BuildRecipe": [
+        {
+          "Kind": "package-build",
+          "Package": "mandelbrot-set",
+          "Directory": ".",
+          "DeclaredScript": "next build",
+          "Execute": "npm run build",
+          "Source": "package.json#scripts.build",
+          "Produces": [
+            ".cloudbase-next/standalone",
+            ".cloudbase-next/standalone/.cloudbase-next/static",
+            ".cloudbase-next/standalone/public"
+          ]
+        },
+        {
+          "Kind": "runtime-prepare",
+          "Package": "mandelbrot-set",
+          "Directory": ".",
+          "DeclaredScript": "Next standalone runtime asset preparation",
+          "Execute": "mkdir -p .cloudbase-next/standalone/.cloudbase-next && cp -R .cloudbase-next/static .cloudbase-next/standalone/.cloudbase-next/static && cp -R public .cloudbase-next/standalone/public",
+          "Source": "next-standalone-v1#runtime-assets",
+          "Produces": [
+            ".cloudbase-next/standalone/.cloudbase-next/static",
+            ".cloudbase-next/standalone/public"
+          ]
+        }
+      ],
+      "BuildArtifacts": [
+        {
+          "Role": "server-runtime",
+          "Path": ".cloudbase-next/standalone",
+          "Required": true,
+          "Source": "framework-config",
+          "Verification": "static-evidence"
+        },
+        {
+          "Role": "runtime-assets",
+          "Path": ".cloudbase-next/standalone/.cloudbase-next/static",
+          "Required": true,
+          "Source": "next-standalone-v1#runtime-assets",
+          "Verification": "static-evidence"
+        },
+        {
+          "Role": "runtime-assets",
+          "Path": ".cloudbase-next/standalone/public",
+          "Required": true,
+          "Source": "next-standalone-v1#runtime-assets",
+          "Verification": "static-evidence"
+        }
+      ]
+    }
+  ],
+  "Routes": {
+    "BackendPrefixes": [
+      "/"
+    ],
+    "PreservePath": true
+  },
+  "Capabilities": {
+    "SSE": false,
+    "WebSocket": false
+  },
+  "EventTrackingBridge": {
+    "Status": "injected",
+    "ProtocolVersion": 1,
+    "Endpoint": "https://tracking.aiworks.site/api/v1/event_tracking",
+    "TicketEnvironmentVariable": "AIWORKS_EVENT_TRACKING_TICKET",
+    "TicketPlaceholder": "__AIWORKS_EVENT_TRACKING_TICKET__",
+    "ParentOriginPolicy": "https-zhihu-domain",
+    "ScriptSha256": "sha256-EoPGuFoq/s3r6h+3VAlMJ15toAPmybAFkhWE58QcZqI=",
+    "Adapter": "next-app-layout",
+    "TargetFile": "src/app/layout.tsx",
+    "Reason": "matching event tracking bridge is already present",
+    "Evidence": [
+      "src/app/layout.tsx"
+    ]
+  },
+  "Findings": [
+    {
+      "Code": "W_HEALTHCHECK_ABSENT",
+      "Severity": "warning",
+      "Unit": "backend",
+      "Evidence": [],
+      "Reason": "The detector cannot infer whether a business health endpoint exists.",
+      "Remediation": "Supply healthCheckPath only when the application already implements it; otherwise perform a startup probe."
+    }
+  ],
+  "WorkspaceDeps": {
+    "BuildOrder": [],
+    "Packages": {
+      "mandelbrot-set": {
+        "Directory": ".",
+        "BuildCommand": "npm run build"
+      }
+    }
+  },
+  "WorkspaceGraphs": {
+    "BuildGraph": {
+      "Nodes": [
+        "mandelbrot-set"
+      ],
+      "Edges": [],
+      "Order": [
+        "mandelbrot-set"
+      ],
+      "Cyclic": false
+    },
+    "RuntimeGraph": {
+      "Nodes": [
+        "mandelbrot-set"
+      ],
+      "Edges": [],
+      "Order": [
+        "mandelbrot-set"
+      ],
+      "Cyclic": false
+    }
+  }
+}
