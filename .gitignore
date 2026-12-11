@@ -1,12 +1,9 @@
 
 .cloudbase-next/
 .workbuddy/
+_tmp
 
 #data
 *.zip
-
-
-
-
 
 node_modules
